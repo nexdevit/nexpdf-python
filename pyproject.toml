@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "nexpdf"
+name = "nexdevit-nexpdf"
 version = "0.1.0"
 description = "NexPDF: render, edit, convert, sign and validate PDF documents (native engine via ctypes)"
 readme = "README.md"

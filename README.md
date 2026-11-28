@@ -1,9 +1,10 @@
-# NexPDF for Python (`nexpdf`)
+# NexPDF for Python (`nexdevit-nexpdf`)
 
 > This repository holds the open-source (MIT) bindings of **NexPDF**, a commercial PDF SDK.
 > The NexPDF engine it calls is proprietary and distributed separately as binaries; viewing works
-> without a key, and every other feature needs a NexPDF license key. Synced from the NexPDF source
-> tree at commit `f43c339`.
+> without a key, and every other feature needs a NexPDF license key. The engine for each release is
+> attached to this repository's [Releases](../../releases). Synced from the NexPDF source tree at
+> commit `1fafee2`.
 
 
 The NexPDF engine in-process through `ctypes`: no compiled extension, no third-party dependencies.
@@ -24,7 +25,7 @@ The library is looked up in this order: `nexpdf.load_library(path)`, `$NEXPDF_LI
 ## Install
 
 ```bash
-pip install ./sdks/python            # or: export PYTHONPATH=sdks/python
+pip install nexdevit-nexpdf      # or: pip install ./sdks/python; imported as `import nexpdf`
 ```
 
 To build a wheel for one platform, copy `libnexpdf_ffi.so` / `.dylib` / `nexpdf_ffi.dll` into
