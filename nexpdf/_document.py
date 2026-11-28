@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import ctypes
 import os
+import struct
 from pathlib import Path
 from typing import Optional, Union
 
@@ -11,6 +12,46 @@ from ._generated import _DocumentApi
 
 PathLike = Union[str, "os.PathLike[str]"]
 _ZIP = b"PK\x03\x04"
+_PICTURES = (".jpg", ".jpeg", ".png", ".tif", ".tiff")
+
+
+def _zip_names(data: bytes) -> list:
+    """Entry names from a ZIP's central directory; empty when it cannot be found."""
+    eocd = data.rfind(b"PK\x05\x06", max(0, len(data) - 22 - 0xFFFF))
+    if eocd < 0 or eocd + 22 > len(data):
+        return []
+    count, offset = struct.unpack_from("<H", data, eocd + 10)[0], struct.unpack_from("<I", data, eocd + 16)[0]
+    names, p = [], offset
+    while count > 0 and p + 46 <= len(data) and data[p:p + 4] == b"PK\x01\x02":
+        n, x, c = struct.unpack_from("<HHH", data, p + 28)
+        if p + 46 + n > len(data):
+            break
+        names.append(data[p + 46:p + 46 + n].decode("utf-8", "replace"))
+        p += 46 + n + x + c
+        count -= 1
+    return names
+
+
+def _is_ebook_zip(data: bytes) -> bool:
+    """EPUB, zipped FictionBook, XPS/OpenXPS, or a CBZ holding only pictures (for open_ebook), as
+    opposed to a Word / Excel / PowerPoint file."""
+    if not data.startswith(_ZIP) or len(data) < 30:
+        return False
+    n, x = struct.unpack_from("<HH", data, 26)
+    if data[30:30 + n] == b"mimetype" and data[30 + n + x:30 + n + x + 20] == b"application/epub+zip":
+        return True
+    pictures = others = 0
+    for name in _zip_names(data):
+        k = name.lower()
+        if k == "meta-inf/container.xml" or k.endswith((".fb2", ".fdseq", ".fpage")) or ".fpage/" in k:
+            return True
+        if k.endswith("/") or k.startswith("__macosx/") or k == "comicinfo.xml" or k.endswith((".ds_store", "thumbs.db")):
+            continue
+        if k.endswith(_PICTURES):
+            pictures += 1
+        else:
+            others += 1
+    return pictures > 0 and others == 0
 
 
 class Document(_DocumentApi):
@@ -32,11 +73,13 @@ class Document(_DocumentApi):
     # ---- opening ---------------------------------------------------------------------------
     @classmethod
     def from_bytes(cls, data: bytes, password: Optional[str] = None) -> "Document":
-        """Opens a PDF (or a JPEG/PNG/TIFF picture) from bytes; Word, Excel and PowerPoint files
-        are converted. `password` opens encrypted files."""
+        """Opens a PDF (or a JPEG/PNG/TIFF picture) from bytes; Word, Excel and PowerPoint files,
+        EPUB / FictionBook / XPS books and CBZ comics are converted. `password` opens encrypted files."""
         data = bytes(data)
         if password is not None:
             return cls.open_bytes_with_password(data, password)
+        if _is_ebook_zip(data):
+            return cls.open_ebook(data)
         if data.startswith(_ZIP):
             return cls.open_office(data)
         _clear()

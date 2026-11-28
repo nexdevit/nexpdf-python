@@ -60,8 +60,22 @@ class EndToEnd(unittest.TestCase):
             with nexpdf.Document.from_bytes(locked, password="user") as again:
                 self.assertEqual(again.page_count(), 3)
             self.assertTrue(nexpdf.Document.from_html("<h1>Olá</h1>").save_bytes().startswith(b"%PDF"))
+            with nexpdf.open(FIXTURE.parent / "book.epub") as book:
+                self.assertGreaterEqual(book.page_count(), 1)
+            with nexpdf.open(FIXTURE.parent / "comic.cbz") as comic:
+                self.assertEqual(comic.page_count(), 2)
         with self.assertRaises(ValueError):
             doc.page_count()
+
+
+class ZipRouting(unittest.TestCase):
+    def test_ebooks_are_not_office_files(self):
+        from nexpdf._document import _is_ebook_zip
+        fx = FIXTURE.parent
+        self.assertTrue(_is_ebook_zip((fx / "book.epub").read_bytes()))
+        self.assertTrue(_is_ebook_zip((fx / "comic.cbz").read_bytes()))
+        self.assertFalse(_is_ebook_zip((fx / "office.docx").read_bytes()))
+        self.assertFalse(_is_ebook_zip(FIXTURE.read_bytes()))
 
 
 if __name__ == "__main__":
