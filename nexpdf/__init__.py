@@ -19,7 +19,7 @@ from ._generated import *  # noqa: F401,F403  (module-level C functions)
 from ._generated import __all__ as _generated_all
 from ._generated import license_status_json
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"
 
 _LICENSE_ERRORS = {-1: "malformed license", -2: "bad signature", -3: "unsupported license version", -4: "license expired",
                    -5: "license not yet valid", -6: "license is for another platform", -7: "license is for another app id"}
