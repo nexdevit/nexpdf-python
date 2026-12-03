@@ -136,6 +136,10 @@ def bind(lib: ctypes.CDLL) -> None:
     lib.nexpdf_flatten_annotations.restype = ctypes.c_int32
     lib.nexpdf_set_annotation_contents.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint16, ctypes.c_char_p]
     lib.nexpdf_set_annotation_contents.restype = ctypes.c_int32
+    lib.nexpdf_set_annotation_flags.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint16, ctypes.c_char_p]
+    lib.nexpdf_set_annotation_flags.restype = ctypes.c_int32
+    lib.nexpdf_set_annotation_style.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint16, ctypes.c_char_p]
+    lib.nexpdf_set_annotation_style.restype = ctypes.c_int32
     lib.nexpdf_form_fields_json.argtypes = [ctypes.c_void_p]
     lib.nexpdf_form_fields_json.restype = ctypes.c_void_p
     lib.nexpdf_fill_form_field.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_char_p]
@@ -202,6 +206,8 @@ def bind(lib: ctypes.CDLL) -> None:
     lib.nexpdf_prepare_external_signature.restype = NexPdfBytes
     lib.nexpdf_external_signature_data.argtypes = [ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p, ctypes.c_size_t]
     lib.nexpdf_external_signature_data.restype = NexPdfBytes
+    lib.nexpdf_external_signature_data_with_options.argtypes = [ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p]
+    lib.nexpdf_external_signature_data_with_options.restype = NexPdfBytes
     lib.nexpdf_complete_external_signature.argtypes = [ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p, ctypes.c_size_t, ctypes.c_int32, ctypes.c_char_p]
     lib.nexpdf_complete_external_signature.restype = NexPdfBytes
     lib.nexpdf_verify_signatures_with_roots_json.argtypes = [ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p]
@@ -248,13 +254,137 @@ def bind(lib: ctypes.CDLL) -> None:
     lib.nexpdf_remove_attachment.restype = ctypes.c_int32
     lib.nexpdf_add_file_attachment_annot.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_double, ctypes.c_double, ctypes.c_char_p, ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p, ctypes.c_char_p]
     lib.nexpdf_add_file_attachment_annot.restype = ctypes.c_int32
+    lib.nexpdf_template_docx_to_pdf.argtypes = [ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p, ctypes.c_char_p]
+    lib.nexpdf_template_docx_to_pdf.restype = ctypes.c_void_p
+    lib.nexpdf_template_docx_fill.argtypes = [ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p]
+    lib.nexpdf_template_docx_fill.restype = NexPdfBytes
+    lib.nexpdf_template_html_to_pdf.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_char_p]
+    lib.nexpdf_template_html_to_pdf.restype = ctypes.c_void_p
+    lib.nexpdf_template_fill_pdf.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_char_p]
+    lib.nexpdf_template_fill_pdf.restype = ctypes.c_int32
+    lib.nexpdf_add_document_timestamp.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
+    lib.nexpdf_add_document_timestamp.restype = NexPdfBytes
+    lib.nexpdf_add_document_timestamp_bytes.argtypes = [ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p]
+    lib.nexpdf_add_document_timestamp_bytes.restype = NexPdfBytes
+    lib.nexpdf_prepare_document_timestamp.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
+    lib.nexpdf_prepare_document_timestamp.restype = NexPdfBytes
+    lib.nexpdf_document_timestamp_request.argtypes = [ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p]
+    lib.nexpdf_document_timestamp_request.restype = NexPdfBytes
+    lib.nexpdf_complete_document_timestamp.argtypes = [ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p, ctypes.c_size_t]
+    lib.nexpdf_complete_document_timestamp.restype = NexPdfBytes
+    lib.nexpdf_reply_to_annotation.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_uint32, ctypes.c_uint16, ctypes.c_char_p, ctypes.c_char_p]
+    lib.nexpdf_reply_to_annotation.restype = ctypes.c_int32
+    lib.nexpdf_annotation_replies_json.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_uint32, ctypes.c_uint16]
+    lib.nexpdf_annotation_replies_json.restype = ctypes.c_void_p
+    lib.nexpdf_set_annotation_state.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_uint32, ctypes.c_uint16, ctypes.c_char_p, ctypes.c_char_p]
+    lib.nexpdf_set_annotation_state.restype = ctypes.c_int32
+    lib.nexpdf_extract_tables_json.argtypes = [ctypes.c_void_p, ctypes.c_int32, ctypes.c_char_p]
+    lib.nexpdf_extract_tables_json.restype = ctypes.c_void_p
+    lib.nexpdf_extract_key_values_json.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
+    lib.nexpdf_extract_key_values_json.restype = ctypes.c_void_p
+    lib.nexpdf_extraction_prompt_json.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_char_p]
+    lib.nexpdf_extraction_prompt_json.restype = ctypes.c_void_p
+    lib.nexpdf_extraction_validate_json.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_char_p]
+    lib.nexpdf_extraction_validate_json.restype = ctypes.c_void_p
+    lib.nexpdf_classify_document_json.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
+    lib.nexpdf_classify_document_json.restype = ctypes.c_void_p
+    lib.nexpdf_xfa_info_json.argtypes = [ctypes.c_void_p]
+    lib.nexpdf_xfa_info_json.restype = ctypes.c_void_p
+    lib.nexpdf_xfa_export_data.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
+    lib.nexpdf_xfa_export_data.restype = ctypes.c_void_p
+    lib.nexpdf_xfa_import_data.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_char_p]
+    lib.nexpdf_xfa_import_data.restype = ctypes.c_int32
+    lib.nexpdf_xfa_to_acroform.argtypes = [ctypes.c_void_p]
+    lib.nexpdf_xfa_to_acroform.restype = ctypes.c_int32
+    lib.nexpdf_xfa_flatten.argtypes = [ctypes.c_void_p]
+    lib.nexpdf_xfa_flatten.restype = ctypes.c_int32
+    lib.nexpdf_xfa_remove.argtypes = [ctypes.c_void_p]
+    lib.nexpdf_xfa_remove.restype = ctypes.c_int32
+    lib.nexpdf_xfa_to_acroform_json.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
+    lib.nexpdf_xfa_to_acroform_json.restype = ctypes.c_void_p
+    lib.nexpdf_xfa_run_scripts_json.argtypes = [ctypes.c_void_p]
+    lib.nexpdf_xfa_run_scripts_json.restype = ctypes.c_void_p
+    lib.nexpdf_register_fallback_font.argtypes = [ctypes.c_char_p, ctypes.c_size_t]
+    lib.nexpdf_register_fallback_font.restype = ctypes.c_int32
+    lib.nexpdf_compare_text_json.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_char_p]
+    lib.nexpdf_compare_text_json.restype = ctypes.c_void_p
+    lib.nexpdf_compare_annotate.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_char_p]
+    lib.nexpdf_compare_annotate.restype = NexPdfBytes
+    lib.nexpdf_read_barcodes_json.argtypes = [ctypes.c_void_p, ctypes.c_int32, ctypes.c_char_p]
+    lib.nexpdf_read_barcodes_json.restype = ctypes.c_void_p
+    lib.nexpdf_read_barcodes_image_json.argtypes = [ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p]
+    lib.nexpdf_read_barcodes_image_json.restype = ctypes.c_void_p
+    lib.nexpdf_add_barcode.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_double, ctypes.c_double, ctypes.c_double, ctypes.c_double, ctypes.c_char_p, ctypes.c_char_p]
+    lib.nexpdf_add_barcode.restype = ctypes.c_int32
+    lib.nexpdf_ocr_load_model.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p]
+    lib.nexpdf_ocr_load_model.restype = ctypes.c_int32
+    lib.nexpdf_ocr_models_json.argtypes = []
+    lib.nexpdf_ocr_models_json.restype = ctypes.c_void_p
+    lib.nexpdf_ocr_unload_models.argtypes = [ctypes.c_char_p]
+    lib.nexpdf_ocr_unload_models.restype = ctypes.c_int32
+    lib.nexpdf_sync_export_json.argtypes = [ctypes.c_void_p, ctypes.c_uint64]
+    lib.nexpdf_sync_export_json.restype = ctypes.c_void_p
+    lib.nexpdf_sync_export_local_json.argtypes = [ctypes.c_void_p, ctypes.c_uint64]
+    lib.nexpdf_sync_export_local_json.restype = ctypes.c_void_p
+    lib.nexpdf_sync_apply_json.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
+    lib.nexpdf_sync_apply_json.restype = ctypes.c_void_p
+    lib.nexpdf_sync_snapshot_json.argtypes = [ctypes.c_void_p]
+    lib.nexpdf_sync_snapshot_json.restype = ctypes.c_void_p
+    lib.nexpdf_sync_set_client_id.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
+    lib.nexpdf_sync_set_client_id.restype = ctypes.c_int32
+    lib.nexpdf_validate_pdfa_json.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
+    lib.nexpdf_validate_pdfa_json.restype = ctypes.c_void_p
+    lib.nexpdf_validate_pdfua_json.argtypes = [ctypes.c_void_p]
+    lib.nexpdf_validate_pdfua_json.restype = ctypes.c_void_p
+    lib.nexpdf_convert_pdfa_level.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
+    lib.nexpdf_convert_pdfa_level.restype = ctypes.c_int32
+    lib.nexpdf_signature_timestamp_request.argtypes = [ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p]
+    lib.nexpdf_signature_timestamp_request.restype = NexPdfBytes
+    lib.nexpdf_add_signature_timestamp.argtypes = [ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p, ctypes.c_size_t]
+    lib.nexpdf_add_signature_timestamp.restype = NexPdfBytes
+    lib.nexpdf_ltv_requests_json.argtypes = [ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p]
+    lib.nexpdf_ltv_requests_json.restype = ctypes.c_void_p
+    lib.nexpdf_add_ltv_with_responses.argtypes = [ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p]
+    lib.nexpdf_add_ltv_with_responses.restype = NexPdfBytes
+    lib.nexpdf_page_words_json.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_char_p]
+    lib.nexpdf_page_words_json.restype = ctypes.c_void_p
+    lib.nexpdf_add_barcode_ex.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_double, ctypes.c_double, ctypes.c_double, ctypes.c_double, ctypes.c_char_p, ctypes.c_char_p, ctypes.c_char_p]
+    lib.nexpdf_add_barcode_ex.restype = ctypes.c_int32
+    lib.nexpdf_template_docx_fill_with.argtypes = [ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p, ctypes.c_char_p]
+    lib.nexpdf_template_docx_fill_with.restype = NexPdfBytes
+    lib.nexpdf_validate_lta_json.argtypes = [ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p]
+    lib.nexpdf_validate_lta_json.restype = ctypes.c_void_p
+    lib.nexpdf_convert_pdfa_json.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_double, ctypes.c_int32]
+    lib.nexpdf_convert_pdfa_json.restype = ctypes.c_void_p
+    lib.nexpdf_convert_pdfua_json.argtypes = [ctypes.c_void_p, ctypes.c_int32, ctypes.c_char_p]
+    lib.nexpdf_convert_pdfua_json.restype = ctypes.c_void_p
+    lib.nexpdf_validate_pdfua_part_json.argtypes = [ctypes.c_void_p, ctypes.c_int32]
+    lib.nexpdf_validate_pdfua_part_json.restype = ctypes.c_void_p
+    lib.nexpdf_register_substitute_font.argtypes = [ctypes.c_char_p, ctypes.c_size_t]
+    lib.nexpdf_register_substitute_font.restype = ctypes.c_void_p
+    lib.nexpdf_open_xlsx_with_clock.argtypes = [ctypes.c_char_p, ctypes.c_size_t, ctypes.c_double]
+    lib.nexpdf_open_xlsx_with_clock.restype = ctypes.c_void_p
+    lib.nexpdf_open_docx_with_options_json.argtypes = [ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p]
+    lib.nexpdf_open_docx_with_options_json.restype = ctypes.c_void_p
+    lib.nexpdf_xlsx_edit.argtypes = [ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p]
+    lib.nexpdf_xlsx_edit.restype = NexPdfBytes
+    lib.nexpdf_xlsx_cells_json.argtypes = [ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p]
+    lib.nexpdf_xlsx_cells_json.restype = ctypes.c_void_p
+    lib.nexpdf_docx_edit.argtypes = [ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p]
+    lib.nexpdf_docx_edit.restype = NexPdfBytes
+    lib.nexpdf_docx_paragraphs_json.argtypes = [ctypes.c_char_p, ctypes.c_size_t]
+    lib.nexpdf_docx_paragraphs_json.restype = ctypes.c_void_p
+    lib.nexpdf_set_signature_appearance.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_char_p, ctypes.c_size_t, ctypes.c_uint32, ctypes.c_uint32]
+    lib.nexpdf_set_signature_appearance.restype = ctypes.c_int32
 
 
 class _DocumentApi:
     _ptr: ctypes.c_void_p
 
     def save_bytes(self) -> bytes:
-        """`nexpdf_save_bytes`"""
+        """A document opened from a signed PDF keeps its signatures valid: unchanged, the original bytes
+        come back; with changes they are appended as an incremental update. Changing the password of
+        a signed document, or nexpdf_save_linearized, rewrites the file and breaks its signatures."""
         _clear()
         return _take_bytes(_lib().nexpdf_save_bytes(self._ptr))
 
@@ -326,8 +456,16 @@ class _DocumentApi:
 
     def ocr(self, options_json: Optional[str] = None) -> str:
         """OCR: recognise scanned pages and add a searchable text layer. options_json may be NULL:
-        {"engine":"auto|builtin|tesseract","languages":"por+eng","dpi":300,"pages":[0],"force":false}
-        Returns a JSON report (free with nexpdf_free_string) or NULL."""
+        {"engine":"auto|builtin|tesseract|neural","languages":"por+eng","dpi":300,"pages":[0],"force":false}
+        "languages" (codes joined by "+", "," or spaces): Tesseract codes, or the codes neural models
+        were loaded for (when empty or missing, these two use "por+eng+spa"). The built-in engine supports eng, por, spa, fra,
+        deu, ita, nld and cat (aliases en, pt, es, fr/fre, de/ger, it, nl/dut, ca; "" = all of them):
+        it reads only the letters of the listed languages (ß, é, ñ, ã, ...) and corrects doubtful
+        words with their lexicons. Codes it does not support are listed in "warnings"; when it
+        supports none of them the call fails (NULL, see nexpdf_last_error).
+        Returns a JSON report {"engine","pages","skipped","words","confidence","text":[...],
+        "languages":[...],"warnings":[...]} ("languages": those the built-in engine read) to free
+        with nexpdf_free_string, or NULL."""
         _clear()
         return _take_string(_lib().nexpdf_ocr(self._ptr, _s(options_json)))
 
@@ -365,13 +503,14 @@ class _DocumentApi:
         _clear()
         return _take_string(_lib().nexpdf_measurements_json(self._ptr))
 
-    def add_watermark(self, text: Optional[str] = None) -> int:
+    def add_watermark(self, text: Optional[str]) -> int:
         """`nexpdf_add_watermark`"""
         _clear()
         return _checked(_lib().nexpdf_add_watermark(self._ptr, _s(text)))
 
     def encrypt_aes256(self, user_pw: Optional[str] = None, owner_pw: Optional[str] = None) -> int:
-        """`nexpdf_encrypt_aes256`"""
+        """AES-256. user_pw "" or NULL with an owner password: opens without a password, content
+        encrypted, permissions (print and fill forms) enforced. Empty owner_pw = user_pw; both empty fails."""
         _clear()
         return _checked(_lib().nexpdf_encrypt_aes256(self._ptr, _s(user_pw), _s(owner_pw)))
 
@@ -441,7 +580,7 @@ class _DocumentApi:
         _clear()
         return _checked(_lib().nexpdf_add_annotation(self._ptr, page_index, _s(kind), _s(color_hex), opacity, _s(contents), llx, lly, urx, ury))
 
-    def add_ink(self, page_index: int, color_hex: Optional[str], stroke_width: float, opacity: float, coords: Optional[str] = None) -> int:
+    def add_ink(self, page_index: int, color_hex: Optional[str], stroke_width: float, opacity: float, coords: Optional[str]) -> int:
         """`nexpdf_add_ink`"""
         _clear()
         return _checked(_lib().nexpdf_add_ink(self._ptr, page_index, _s(color_hex), stroke_width, opacity, _s(coords)))
@@ -452,7 +591,10 @@ class _DocumentApi:
         return _checked(_lib().nexpdf_add_line(self._ptr, page_index, _s(kind), _s(color_hex), opacity, stroke_width, x1, y1, x2, y2))
 
     def annotations_json(self, page_index: int) -> str:
-        """`nexpdf_annotations_json`"""
+        """Annotations of a page (form widgets, links and popups excluded): [{"num","gen","kind","color",
+        "contents","llx","lly","urx","ury","author","subject","created","modified" (ISO 8601 or null),
+        "opacity","border_width","flags":["print","readonly",...],"flags_value"}]. File attachments
+        ("kind":"FileAttachment") add "file_name"."""
         _clear()
         return _take_string(_lib().nexpdf_annotations_json(self._ptr, page_index))
 
@@ -466,7 +608,7 @@ class _DocumentApi:
         _clear()
         return _checked(_lib().nexpdf_move_annotation(self._ptr, num, generation, dx, dy))
 
-    def search_json(self, query: Optional[str] = None) -> str:
+    def search_json(self, query: Optional[str]) -> str:
         """`nexpdf_search_json`"""
         _clear()
         return _take_string(_lib().nexpdf_search_json(self._ptr, _s(query)))
@@ -482,7 +624,9 @@ class _DocumentApi:
         return _checked(_lib().nexpdf_edit_text_block(self._ptr, page_index, _s(text), _s(color_hex), font_size, bold, italic, replace_existing, llx, lly, urx, ury))
 
     def add_form_field(self, page_index: int, kind: Optional[str], name: Optional[str], llx: float, lly: float, urx: float, ury: float) -> int:
-        """`nexpdf_add_form_field`"""
+        """kind: text, checkbox, radio, combobox, listbox, button, signature or barcode. Check boxes and
+        radio buttons start unchecked (/AS /Off; /Yes is the ticked state). 1 on success, 0 on error
+        (unknown kind, duplicate name, bad page)."""
         _clear()
         return _checked(_lib().nexpdf_add_form_field(self._ptr, page_index, _s(kind), _s(name), llx, lly, urx, ury))
 
@@ -523,7 +667,7 @@ class _DocumentApi:
         _clear()
         return _take_string(_lib().nexpdf_export_xfdf(self._ptr))
 
-    def import_xfdf(self, xfdf: Optional[str] = None) -> int:
+    def import_xfdf(self, xfdf: Optional[str]) -> int:
         """`nexpdf_import_xfdf`"""
         _clear()
         return _checked(_lib().nexpdf_import_xfdf(self._ptr, _s(xfdf)))
@@ -533,17 +677,37 @@ class _DocumentApi:
         _clear()
         return _checked(_lib().nexpdf_flatten_annotations(self._ptr, page_index))
 
-    def set_annotation_contents(self, num: int, generation: int, contents: Optional[str] = None) -> int:
+    def set_annotation_contents(self, num: int, generation: int, contents: Optional[str]) -> int:
         """`nexpdf_set_annotation_contents`"""
         _clear()
         return _checked(_lib().nexpdf_set_annotation_contents(self._ptr, num, generation, _s(contents)))
 
+    def set_annotation_flags(self, num: int, generation: int, flags_json: Optional[str]) -> int:
+        """Annotation flags (/F). flags_json: {"readonly":true,"print":false} changes only the flags it
+        names; ["print","locked"] sets exactly these; a number is the bitmask. Names: invisible, hidden,
+        print, nozoom, norotate, noview, readonly, locked, togglenoview, lockedcontents. XFDF import and
+        export keep them (flags="print,readonly"). 1 on success."""
+        _clear()
+        return _checked(_lib().nexpdf_set_annotation_flags(self._ptr, num, generation, _s(flags_json)))
+
+    def set_annotation_style(self, num: int, generation: int, style_json: Optional[str]) -> int:
+        """Colour, opacity and border width, then a new appearance: {"color":"#RRGGBB","opacity":0.5,
+        "border_width":2}, every key optional (a missing key keeps the current value). 1 on success."""
+        _clear()
+        return _checked(_lib().nexpdf_set_annotation_style(self._ptr, num, generation, _s(style_json)))
+
     def form_fields_json(self) -> str:
-        """Forms (module: forms)"""
+        """[{"name","kind","value","llx","lly","urx","ury","page","widgets":[{"num","gen","page","llx",...,
+        "on_state"}],"read_only","required"}]; page is the first widget's 0-based page or null, on_state
+        the export value of a check box / radio widget. Choice fields add "combo","editable",
+        "multi_select","options":[{"value","text"}] (export value, displayed text). Every field adds
+        "align" (left, center, right) and, from its /DA, "font_size" (null = auto) and "text_color"
+        ("#rrggbb"); text fields add "multiline","password","comb","scroll" and "max_len"; signature
+        fields add "signed" (digitally) and "has_appearance"."""
         _clear()
         return _take_string(_lib().nexpdf_form_fields_json(self._ptr))
 
-    def fill_form_field(self, name: Optional[str] = None, value: Optional[str] = None) -> int:
+    def fill_form_field(self, name: Optional[str], value: Optional[str]) -> int:
         """`nexpdf_fill_form_field`"""
         _clear()
         return _checked(_lib().nexpdf_fill_form_field(self._ptr, _s(name), _s(value)))
@@ -558,8 +722,9 @@ class _DocumentApi:
         _clear()
         return _take_string(_lib().nexpdf_export_form_json(self._ptr))
 
-    def import_form_json(self, json: Optional[str] = None) -> int:
-        """`nexpdf_import_form_json`"""
+    def import_form_json(self, json: Optional[str]) -> int:
+        """{"name":"text","check":true,"list":["a","b"]}; returns the fields set, -1 on malformed JSON or
+        when no named field exists."""
         _clear()
         return _checked(_lib().nexpdf_import_form_json(self._ptr, _s(json)))
 
@@ -584,7 +749,7 @@ class _DocumentApi:
         _clear()
         return _take_string(_lib().nexpdf_export_form_xfdf(self._ptr, _s(pdf_name)))
 
-    def import_form_xfdf(self, xfdf: Optional[str] = None) -> int:
+    def import_form_xfdf(self, xfdf: Optional[str]) -> int:
         """`nexpdf_import_form_xfdf`"""
         _clear()
         return _checked(_lib().nexpdf_import_form_xfdf(self._ptr, _s(xfdf)))
@@ -617,7 +782,7 @@ class _DocumentApi:
         _clear()
         return _take_string(_lib().nexpdf_page_labels_json(self._ptr))
 
-    def set_page_labels_json(self, json: Optional[str] = None) -> int:
+    def set_page_labels_json(self, json: Optional[str]) -> int:
         """`nexpdf_set_page_labels_json`"""
         _clear()
         return _checked(_lib().nexpdf_set_page_labels_json(self._ptr, _s(json)))
@@ -627,7 +792,7 @@ class _DocumentApi:
         _clear()
         return _take_string(_lib().nexpdf_outlines_json(self._ptr))
 
-    def set_outlines_json(self, json: Optional[str] = None) -> int:
+    def set_outlines_json(self, json: Optional[str]) -> int:
         """`nexpdf_set_outlines_json`"""
         _clear()
         return _checked(_lib().nexpdf_set_outlines_json(self._ptr, _s(json)))
@@ -673,7 +838,10 @@ class _DocumentApi:
         return _checked(_lib().nexpdf_add_bates(self._ptr, _s(prefix), start, digits))
 
     def sign_pades(self, signer: Optional[str] = None, reason: Optional[str] = None, location: Optional[str] = None) -> bytes:
-        """Digital signatures (module: signatures). Write the signed bytes as-is: re-saving breaks them."""
+        """Digital signatures (module: signatures). Keep the signed bytes as they are, or open them and save
+        with nexpdf_save_bytes (an incremental update keeps the signatures valid); other saves break them.
+        nexpdf_sign_pades signs invisibly with a new self-signed certificate, in a new field; for a
+        visible signature or an existing field use nexpdf_sign_pkcs12 (p12 NULL = self-signed)."""
         _clear()
         return _take_bytes(_lib().nexpdf_sign_pades(self._ptr, _s(signer), _s(reason), _s(location)))
 
@@ -688,9 +856,10 @@ class _DocumentApi:
         1. nexpdf_prepare_external_signature -> PDF with an empty signature (options as for
            nexpdf_sign_pkcs12: name, reason, location, field, appearance).
         2. nexpdf_external_signature_data -> bytes to sign (DER signed attributes; sign their
-           SHA-256 on devices that take a digest).
+           SHA-256 on devices that take a digest). With a "policy", use
+           nexpdf_external_signature_data_with_options and pass it (and "level") again.
         3. nexpdf_complete_external_signature -> signed PDF. algorithm: 0 RSA PKCS#1 v1.5 SHA-256,
-           1 ECDSA SHA-256 (DER or raw r||s). options: {"tsa_url":"…","ltv":true}."""
+           1 ECDSA SHA-256 (DER or raw r||s). options: {"tsa_url":"…","level":"B-T","ltv":true,"policy":"…"}."""
         _clear()
         return _take_bytes(_lib().nexpdf_prepare_external_signature(self._ptr, bytes(cert), len(cert), _s(options_json)))
 
@@ -734,7 +903,7 @@ class _DocumentApi:
         _clear()
         return _checked(_lib().nexpdf_remove_password(self._ptr, _s(password)))
 
-    def add_ink_signature(self, page_index: int, color_hex: Optional[str], stroke_width: float, strokes: Optional[str] = None) -> int:
+    def add_ink_signature(self, page_index: int, color_hex: Optional[str], stroke_width: float, strokes: Optional[str]) -> int:
         """Ink annotation with several strokes "x,y;x,y|x,y;x,y" (PDF points), subject "Signature".
          Visual only; use nexpdf_sign_pades for a cryptographic signature."""
         _clear()
@@ -745,7 +914,7 @@ class _DocumentApi:
         _clear()
         return _take_string(_lib().nexpdf_attachments_json(self._ptr))
 
-    def attachment_data(self, name: Optional[str] = None) -> bytes:
+    def attachment_data(self, name: Optional[str]) -> bytes:
         """`nexpdf_attachment_data`"""
         _clear()
         return _take_bytes(_lib().nexpdf_attachment_data(self._ptr, _s(name)))
@@ -761,7 +930,7 @@ class _DocumentApi:
         _clear()
         return _take_string(_lib().nexpdf_page_content_json(self._ptr, page))
 
-    def edit_text(self, page: int, id_: Optional[str] = None, change_json: Optional[str] = None) -> int:
+    def edit_text(self, page: int, id_: Optional[str], change_json: Optional[str] = None) -> int:
         """`nexpdf_edit_text`"""
         _clear()
         return _checked(_lib().nexpdf_edit_text(self._ptr, page, _s(id_), _s(change_json)))
@@ -771,7 +940,7 @@ class _DocumentApi:
         _clear()
         return _checked(_lib().nexpdf_add_page_text(self._ptr, page, _s(json)))
 
-    def delete_content(self, page: int, id_: Optional[str] = None) -> int:
+    def delete_content(self, page: int, id_: Optional[str]) -> int:
         """`nexpdf_delete_content`"""
         _clear()
         return _checked(_lib().nexpdf_delete_content(self._ptr, page, _s(id_)))
@@ -786,7 +955,7 @@ class _DocumentApi:
         _clear()
         return _checked(_lib().nexpdf_replace_image(self._ptr, page, _s(id_), bytes(rgb), len(rgb), width, height))
 
-    def remove_attachment(self, name: Optional[str] = None) -> int:
+    def remove_attachment(self, name: Optional[str]) -> int:
         """`nexpdf_remove_attachment`"""
         _clear()
         return _checked(_lib().nexpdf_remove_attachment(self._ptr, _s(name)))
@@ -795,6 +964,284 @@ class _DocumentApi:
         """Paperclip annotation; (x, y) is the icon's top-left corner in PDF points."""
         _clear()
         return _checked(_lib().nexpdf_add_file_attachment_annot(self._ptr, page_index, x, y, _s(name), bytes(data), len(data), _s(mime), _s(description)))
+
+    def template_fill_pdf(self, data_json: Optional[str] = None, options_json: Optional[str] = None) -> int:
+        """Fills a PDF template in place: AcroForm fields by name (dotted names follow the data),
+         placeholders in page text lines, then flattens with {"flatten":true}. Rows that no longer
+         fit break onto new pages; {"header_height":pt,"footer_height":pt} (default: no header, a
+         72 pt footer) mark the text rows and graphics at the top / bottom edge that repeat in place
+         on every page. Returns the number of fields and text lines filled, or -1."""
+        _clear()
+        return _checked(_lib().nexpdf_template_fill_pdf(self._ptr, _s(data_json), _s(options_json)))
+
+    def add_document_timestamp(self, options_json: Optional[str] = None) -> bytes:
+        """Adds a document time-stamp from a TSA. options: {"tsa_url":"http://…" (required),
+         "hash":"SHA-256"|"SHA-384"|"SHA-512","field":"Timestamp1","reserved":16384,"ltv":true}.
+         With "ltv" the certificates / OCSP / CRLs of every earlier signature and time-stamp go
+         into /DSS first: B-LTA after a B-T signature, or archive renewal of a B-LTA file."""
+        _clear()
+        return _take_bytes(_lib().nexpdf_add_document_timestamp(self._ptr, _s(options_json)))
+
+    def prepare_document_timestamp(self, options_json: Optional[str] = None) -> bytes:
+        """Document time-stamp from your own TSA or HSM, in steps that need no state in between:
+        1. nexpdf_prepare_document_timestamp -> PDF with an empty time-stamp (options as above,
+           without tsa_url).
+        2. nexpdf_document_timestamp_request -> DER TimeStampReq (hash NULL = SHA-256), to POST as
+           application/timestamp-query.
+        3. nexpdf_complete_document_timestamp -> time-stamped PDF; token is the DER TimeStampResp or
+           TimeStampToken, which must verify and match the document."""
+        _clear()
+        return _take_bytes(_lib().nexpdf_prepare_document_timestamp(self._ptr, _s(options_json)))
+
+    def reply_to_annotation(self, page_index: int, num: int, generation: int, author: Optional[str], text: Optional[str]) -> int:
+        """Reply by author to an annotation (or to another reply). Returns the reply's object number
+         (generation 0), or 0."""
+        _clear()
+        return _checked(_lib().nexpdf_reply_to_annotation(self._ptr, page_index, num, generation, _s(author), _s(text)))
+
+    def annotation_replies_json(self, page_index: int, num: int, generation: int) -> str:
+        """The thread under an annotation, oldest first, replies to replies included:
+         [{"num","gen","in_reply_to":{"num","gen"},"author","date" (ISO 8601),"text","state","state_model"}].
+         state / state_model are null for plain replies. NULL on failure."""
+        _clear()
+        return _take_string(_lib().nexpdf_annotation_replies_json(self._ptr, page_index, num, generation))
+
+    def set_annotation_state(self, page_index: int, num: int, generation: int, author: Optional[str] = None, state: Optional[str] = None) -> int:
+        """Sets a reviewer's state: "Accepted", "Rejected", "Cancelled", "Completed", "None" (Review)
+         or "Marked", "Unmarked" (Marked), as a hidden state reply. Returns its object number, or 0."""
+        _clear()
+        return _checked(_lib().nexpdf_set_annotation_state(self._ptr, page_index, num, generation, _s(author), _s(state)))
+
+    def extract_tables_json(self, page_index: int, options_json: Optional[str] = None) -> str:
+        """Tables of page_index (or of every page when page_index < 0): ruled tables from the page's
+         lines and rectangles (merged cells as row_span / col_span; missing column lines inferred from
+         the text) and unruled tables from column-aligned words. Returns {"tables":[{"page","bbox",
+         "kind":"ruled"|"unruled","n_rows","n_cols","header_rows","rotation","pages","row_pages",
+         "rows":[[{"text","bbox","row","col","row_span","col_span"}]],"csv","markdown"}]}. Rotated
+         tables report their text direction in "rotation" (degrees); over every page, a table that
+         continues on the next page is merged ("pages", and "row_pages" per row). options_json may be
+         NULL: {"ruled":true,"unruled":true,"min_unruled_lines":2,"merge_pages":true}."""
+        _clear()
+        return _take_string(_lib().nexpdf_extract_tables_json(self._ptr, page_index, _s(options_json)))
+
+    def extract_key_values_json(self, options_json: Optional[str] = None) -> str:
+        """Label / value pairs from the layout ("Invoice no.: 123", a label above its value, labelled
+         cells) and typed entities (date, amount with currency, iban, email, phone, vat) with
+         normalised values. Returns {"pairs":[{"key","name","value","type","normalized","currency"?,
+         "page","key_bbox","value_bbox","source"}],"entities":[{"type","text","normalized",
+         "currency"?,"page","bbox"}]}. options_json may be NULL: {"pages":[0],"date_order":"dmy"|"mdy"}."""
+        _clear()
+        return _take_string(_lib().nexpdf_extract_key_values_json(self._ptr, _s(options_json)))
+
+    def extraction_prompt_json(self, schema_json: Optional[str], options_json: Optional[str] = None) -> str:
+        """A prompt for extracting schema_json (JSON Schema, or shorthand like {"total":"number",
+         "date":"date","items":[{"description":"string"}]}) with the language model of your choice:
+         page text in reading order, tables as Markdown and detected key-values. Returns {"system",
+         "prompt","response_schema","pages","truncated","chars"}; send system + prompt to the model.
+         options_json may be NULL: {"max_chars":60000,"pages":[...],"tables":true,"key_values":true,
+         "instructions":"..."}. The engine makes no network calls."""
+        _clear()
+        return _take_string(_lib().nexpdf_extraction_prompt_json(self._ptr, _s(schema_json), _s(options_json)))
+
+    def extraction_validate_json(self, schema_json: Optional[str], answer_json: Optional[str]) -> str:
+        """Validates and coerces a model's answer (JSON, fenced JSON or JSON in prose) against
+         schema_json: types, required fields, enums, number and date normalisation. With doc (may be
+         NULL) each value is grounded on the pages. Returns {"valid","value","errors":[{"path",
+         "message"}],"warnings":[...],"fields":[{"path","value","found","page"?,"bbox"?,
+         "match":"exact"|"normalized"}]}."""
+        _clear()
+        return _take_string(_lib().nexpdf_extraction_validate_json(self._ptr, _s(schema_json), _s(answer_json)))
+
+    def classify_document_json(self, labels_json: Optional[str]) -> str:
+        """Classifies the document into one of labels_json (["invoice","contract"] or
+         [{"label","keywords":[...],"description"}]; known labels have built-in keywords). Returns
+         {"label"|null,"scores":[{"label","score","confidence","matched"}],"system","prompt",
+         "response_schema"}, the prompt being for LLM classification."""
+        _clear()
+        return _take_string(_lib().nexpdf_classify_document_json(self._ptr, _s(labels_json)))
+
+    def xfa_info_json(self) -> str:
+        """{"has_xfa","dynamic","field_count","acroform_field_count","data_value_count","packets":[…]}"""
+        _clear()
+        return _take_string(_lib().nexpdf_xfa_info_json(self._ptr))
+
+    def xfa_export_data(self, format_: Optional[str] = None) -> str:
+        """format "xml" (default when NULL: the data document, <form1>…</form1>) or "json" (flat
+         {"path":"value"}). NULL when the document has no XFA."""
+        _clear()
+        return _take_string(_lib().nexpdf_xfa_export_data(self._ptr, _s(format_)))
+
+    def xfa_import_data(self, data: Optional[str], format_: Optional[str] = None) -> int:
+        """XML replaces the data; JSON (flat paths or nested objects) sets the given values, creating
+         repeated groups. Static forms get their AcroForm fields updated too. Values imported, or -1."""
+        _clear()
+        return _checked(_lib().nexpdf_xfa_import_data(self._ptr, _s(data), _s(format_)))
+
+    def xfa_to_acroform(self) -> int:
+        """Converts to a plain AcroForm PDF and removes XFA; dynamic forms are laid out from the
+         template into new pages. Number of AcroForm fields, or -1."""
+        _clear()
+        return _checked(_lib().nexpdf_xfa_to_acroform(self._ptr))
+
+    def xfa_flatten(self) -> int:
+        """Converts and flattens: a plain PDF with the values drawn. Flattened widgets, or -1."""
+        _clear()
+        return _checked(_lib().nexpdf_xfa_flatten(self._ptr))
+
+    def xfa_remove(self) -> int:
+        """Removes XFA, keeping the AcroForm fields and pages: 1 removed, 0 no XFA, -1 error."""
+        _clear()
+        return _checked(_lib().nexpdf_xfa_remove(self._ptr))
+
+    def xfa_to_acroform_json(self, options_json: Optional[str] = None) -> str:
+        """Converts to AcroForm with options_json {"scripts":true,"flatten":false} (NULL: defaults).
+         Returns {"flattened","fields","pages","warnings":[…],"validation_errors":[{"som","test",
+         "severity","message"}]}, NULL on error."""
+        _clear()
+        return _take_string(_lib().nexpdf_xfa_to_acroform_json(self._ptr, _s(options_json)))
+
+    def xfa_run_scripts_json(self) -> str:
+        """Runs initialize/calculate/validate and stores calculated values in the data. Returns
+         {"data_changed","warnings":[…],"validation_errors":[…]}, NULL on error."""
+        _clear()
+        return _take_string(_lib().nexpdf_xfa_run_scripts_json(self._ptr))
+
+    def compare_text_json(self, b: "Document", options_json: Optional[str] = None) -> str:
+        """Word-level text comparison of a (old) and b (new) (module: viewer). options_json may be NULL:
+         {"ignore_case":false,"ignore_punctuation":false,"detect_moves":true,"min_move_words":3,
+          "align":"document"|"index","page_map":[[old_page,new_page],…]}. Returns
+         {"pages_old","pages_new","summary":{"words_old","words_new","words_equal","inserted","deleted",
+          "replaced","moved","words_inserted","words_deleted","words_moved","similarity","truncated"},
+          "changes":[{"type":"inserted"|"deleted"|"replaced"|"moved","old_text","new_text","old_page",
+          "new_page","old_rects":[{"page","rect":[llx,lly,urx,ury]}],"new_rects":[…]}]}."""
+        _clear()
+        return _take_string(_lib().nexpdf_compare_text_json(self._ptr, b._ptr, _s(options_json)))
+
+    def compare_annotate(self, b: "Document", options_json: Optional[str] = None) -> bytes:
+        """The comparison as a new PDF with highlight annotations (module: viewer): deleted words red on
+         the old pages, inserted green on the new pages, moved blue. Options: those above plus
+         "output":"both" (old pages then new pages, default)|"old"|"new"|"side_by_side" (one wide page
+         per page pair, marks burnt in), "author", "deleted_color"/"inserted_color"/"moved_color"
+         ("#RRGGBB"). Open the result with nexpdf_open_bytes."""
+        _clear()
+        return _take_bytes(_lib().nexpdf_compare_annotate(self._ptr, b._ptr, _s(options_json)))
+
+    def read_barcodes_json(self, page_index: int, options_json: Optional[str] = None) -> str:
+        """Renders page_index (every page when < 0) and reads its barcodes (module: conversion).
+         options_json may be NULL: {"formats":["qr_code","data_matrix","aztec","pdf_417","code_128",
+         "code_39","code_93","ean_13","ean_8","upc_a","upc_e","itf","codabar",…],"dpi":200,
+         "try_harder":true,"pure_barcode":false,"multiple":true,"tile_scan":true}. Returns
+         [{"format","text","bytes_base64","page","rect":[llx,lly,urx,ury],"points":[[x,y],…]}] in PDF
+         points; bytes_base64 is the raw payload of 2D codes, null for linear codes."""
+        _clear()
+        return _take_string(_lib().nexpdf_read_barcodes_json(self._ptr, page_index, _s(options_json)))
+
+    def add_barcode(self, page_index: int, llx: float, lly: float, urx: float, ury: float, format_: Optional[str], text: Optional[str]) -> int:
+        """Draws text as a vector barcode (white background, quiet zone) into the rectangle in PDF points
+         (module: editor). format: "qr_code", "data_matrix", "aztec", "pdf_417", "code_128",
+         "code_39", "code_93", "ean_13" (12 digits + computed check digit, or 13), "ean_8", "upc_a",
+         "upc_e", "itf", "codabar", "telepen". EAN / UPC get their digits printed under the bars."""
+        _clear()
+        return _checked(_lib().nexpdf_add_barcode(self._ptr, page_index, llx, lly, urx, ury, _s(format_), _s(text)))
+
+    def sync_export_json(self, since_version: int) -> str:
+        """Changes (from any client) with a Lamport clock above since_version:
+         {"format":"nexpdf-sync/1","client","clock","changes":[{"id","type","version":{"lamport","client"},"deleted","hash","data"}]}."""
+        _clear()
+        return _take_string(_lib().nexpdf_sync_export_json(self._ptr, since_version))
+
+    def sync_export_local_json(self, since_version: int) -> str:
+        """Only the changes made under this document's client id above since_version (what a client
+         pushes); pass the returned "clock" as since_version next time."""
+        _clear()
+        return _take_string(_lib().nexpdf_sync_export_local_json(self._ptr, since_version))
+
+    def sync_apply_json(self, changes_json: Optional[str]) -> str:
+        """Applies remote changes, last writer wins per record (higher Lamport clock, then higher
+         client id). Returns {"ok","clock","applied":[ids],"ignored":[ids],"conflicts":[{"id","winner","local","remote"}],"errors":[{"id","error"}]}."""
+        _clear()
+        return _take_string(_lib().nexpdf_sync_apply_json(self._ptr, _s(changes_json)))
+
+    def sync_snapshot_json(self) -> str:
+        """Every record with its version, base records and tombstones included."""
+        _clear()
+        return _take_string(_lib().nexpdf_sync_snapshot_json(self._ptr))
+
+    def sync_set_client_id(self, client_id: Optional[str]) -> int:
+        """Client id ([A-Za-z0-9-_.:@], 1-64) this copy versions its changes under. Returns 1 on success."""
+        _clear()
+        return _checked(_lib().nexpdf_sync_set_client_id(self._ptr, _s(client_id)))
+
+    def validate_pdfa_json(self, level: Optional[str] = None) -> str:
+        """Rule-based PDF/A validation (ISO 19005-1 to -4). level: "1a" "1b" "2a" "2b" "2u" "3a" "3b"
+         "3u" "4" "4e" "4f" (also "PDF/A-2b"); NULL or "" uses the level the document declares, else 2b.
+         Returns {"compliant":bool,"level":"PDF/A-2b","failures":[{"clause":"6.2.11.4.1","message",
+         "page":1|null,"object":"12 0 R"|null}]}, NULL on failure. Free with nexpdf_free_string."""
+        _clear()
+        return _take_string(_lib().nexpdf_validate_pdfa_json(self._ptr, _s(level)))
+
+    def validate_pdfua_json(self) -> str:
+        """PDF/UA validation (ISO 14289): the part the document declares (2 selects PDF/UA-2), else
+         PDF/UA-1. Same JSON as nexpdf_validate_pdfa_json with "level" "PDF/UA-1" or "PDF/UA-2"."""
+        _clear()
+        return _take_string(_lib().nexpdf_validate_pdfua_json(self._ptr))
+
+    def convert_pdfa_level(self, level: Optional[str] = None) -> int:
+        """Converts to a PDF/A level (as above; NULL or "" is 2b). Level A tags the document first.
+         1 when the result validates against the level; 0 otherwise, and nexpdf_last_error() lists
+         the clauses still failed (the fixes that could be made are kept)."""
+        _clear()
+        return _checked(_lib().nexpdf_convert_pdfa_level(self._ptr, _s(level)))
+
+    def page_words_json(self, page_index: int, options_json: Optional[str] = None) -> str:
+        """The words of page_index with exact boxes from the fonts' glyph widths and the text state:
+         {"page","words":[{"text","bbox":[llx,lly,urx,ury],"quad":[x0,y0,x1,y1,x2,y2,x3,y3],"font",
+         "size","angle","line"}]}; quad runs baseline start, baseline end, top end, top start, so it
+         follows rotated text. options_json may be NULL; {"glyphs":true} adds "glyphs":[{"text",
+         "bbox","quad","code"}]. NULL on failure. Free with nexpdf_free_string."""
+        _clear()
+        return _take_string(_lib().nexpdf_page_words_json(self._ptr, page_index, _s(options_json)))
+
+    def add_barcode_ex(self, page_index: int, llx: float, lly: float, urx: float, ury: float, format_: Optional[str], text: Optional[str], options_json: Optional[str] = None) -> int:
+        """Draws text as a vector barcode like nexpdf_add_barcode (module: editor), with options_json
+         (may be NULL): {"human_readable":"auto"|"always"|"never","quiet_zone":10,"background":true,
+         "color":"#000000"}. "auto" prints the digits under EAN-13, EAN-8, UPC-A and UPC-E in the
+         standard layout; "always" also prints the text under other linear codes. Returns 1 on success."""
+        _clear()
+        return _checked(_lib().nexpdf_add_barcode_ex(self._ptr, page_index, llx, lly, urx, ury, _s(format_), _s(text), _s(options_json)))
+
+    def convert_pdfa_json(self, level: Optional[str], flatten_dpi: float, substitute_fonts: int) -> str:
+        """Converts to a PDF/A level ("1a" ... "4f"; NULL or "" is 2b) and returns the report:
+         {"level","compliant","fixed":[...],"substitutions":[{"original","substitute","exact",
+         "widths_adjusted"}],"remaining":[{"clause","message","page","object"}]}. flatten_dpi: the
+         resolution PDF/A-1 transparency is flattened at (<= 0 selects 300); substitute_fonts 0
+         leaves non-embedded non-standard fonts alone. NULL on failure. Free with nexpdf_free_string."""
+        _clear()
+        return _take_string(_lib().nexpdf_convert_pdfa_json(self._ptr, _s(level), flatten_dpi, substitute_fonts))
+
+    def convert_pdfua_json(self, part: int, lang: Optional[str] = None) -> str:
+        """Converts to PDF/UA-1 or PDF/UA-2 (part 1 or 2): tags an untagged document, embeds fonts and,
+         for part 2, uses the PDF 2.0 structure namespace, structure destinations and the annotation
+         rules. lang (NULL or "" is "en-US") applies when the document has no language. Returns
+         {"profile","compliant","fixed":[...],"warnings":[...],"substitutions":[...],"remaining":[...]},
+         NULL on failure. Free with nexpdf_free_string."""
+        _clear()
+        return _take_string(_lib().nexpdf_convert_pdfua_json(self._ptr, part, _s(lang)))
+
+    def validate_pdfua_part_json(self, part: int) -> str:
+        """Validates against PDF/UA-1 or PDF/UA-2 (part 1 or 2) whatever the document declares. Same
+         JSON as nexpdf_validate_pdfua_json. NULL on failure. Free with nexpdf_free_string."""
+        _clear()
+        return _take_string(_lib().nexpdf_validate_pdfua_part_json(self._ptr, part))
+
+    def set_signature_appearance(self, name: Optional[str], rgba: bytes, width: int, height: int) -> int:
+        """Shows a picture (a drawn, typed or scanned signature) in the signature field `name`, without
+         signing it digitally: rgba holds width x height RGBA pixels (transparent pixels stay
+         transparent), scaled to fit every widget of the field and centred. A later digital signature
+         into the field replaces it. nexpdf_form_fields_json reports it as "has_appearance". Returns
+         1, 0 on error (module: forms)."""
+        _clear()
+        return _checked(_lib().nexpdf_set_signature_appearance(self._ptr, _s(name), bytes(rgba), len(rgba), width, height))
 
 
 def license_status_json() -> str:
@@ -810,7 +1257,7 @@ def invoke(request_json: Optional[str] = None) -> str:
     _clear()
     return _take_string(_lib().nexpdf_invoke(_s(request_json)))
 
-def from_html(html: Optional[str] = None) -> "Document":
+def from_html(html: Optional[str]) -> "Document":
     """`nexpdf_from_html`"""
     _clear()
     return _adopt(_lib().nexpdf_from_html(_s(html)))
@@ -848,9 +1295,21 @@ def verify_signatures_json(data: bytes) -> str:
     return _take_string(_lib().nexpdf_verify_signatures_json(bytes(data), len(data)))
 
 def pkcs12_info_json(data: bytes, password: Optional[str] = None) -> str:
-    """Production signatures. options_json: {"name","reason","location","contact","field","tsa_url",
-    "ltv":true,"appearance":{"page":0,"rect":[llx,lly,urx,ury],"ink":"x,y;x,y|...","text":"..."}}.
-    p12 NULL = new self-signed certificate. Wrong password: empty result, last error "incorrect password"."""
+    """Production signatures. options_json: {"name","reason","location","contact","field","use_empty_field":false,"tsa_url",
+    "ltv":true,"reserved":<bytes for the signature>,"appearance":{"page":0,"rect":[llx,lly,urx,ury],"ink":"x,y;x,y|...","text":"..."}}.
+    "field": fully qualified name; an existing unsigned signature field of that name is signed in place
+    (already signed, or not a signature field: error), another name creates that field. Without "field"
+    a new "Signature<n>" field is added, unless "use_empty_field":true, which signs the first unsigned
+    signature field (a new field when there is none). A signature put into an existing field uses its
+    widget's page and rect, and gets the appearance (default text, or "appearance" ink/text) when the
+    widget is visible. In a new field it is visible only with "appearance" (page, rect in PDF points;
+    "text" lines may use {name} {date} {reason} {location}; "ink" strokes in 0..1, y down).
+    p12 NULL = new self-signed certificate. Wrong password: empty result, last error "incorrect password".
+    "policy": "icp-brasil-ad-rb" or "icp-brasil-ad-rt" (ICP-Brasil, DOC-ICP-15.03), or "icp-brasil" (AD-RB
+    for level B-B, AD-RT for B-T and above): adds the signature-policy-identifier attribute and
+    /Filter /PBAD_PAdES /SubFilter /PBAD.PAdES. AD-RT needs a time-stamp from an ICP-Brasil ACT.
+    The verify functions report "policy": null or {"oid","name","hash_ok","icp_brasil","problems":[...]};
+    ICP-Brasil signatures are checked against the bundled AC Raiz v5, v10, v11 and v12."""
     _clear()
     return _take_string(_lib().nexpdf_pkcs12_info_json(bytes(data), len(data), _s(password)))
 
@@ -863,6 +1322,11 @@ def external_signature_data(prepared: bytes, cert: bytes) -> bytes:
     """`nexpdf_external_signature_data`"""
     _clear()
     return _take_bytes(_lib().nexpdf_external_signature_data(bytes(prepared), len(prepared), bytes(cert), len(cert)))
+
+def external_signature_data_with_options(prepared: bytes, cert: bytes, options_json: Optional[str] = None) -> bytes:
+    """`nexpdf_external_signature_data_with_options`"""
+    _clear()
+    return _take_bytes(_lib().nexpdf_external_signature_data_with_options(bytes(prepared), len(prepared), bytes(cert), len(cert), _s(options_json)))
 
 def complete_external_signature(prepared: bytes, cert: bytes, signature: bytes, algorithm: int, options_json: Optional[str] = None) -> bytes:
     """`nexpdf_complete_external_signature`"""
@@ -880,4 +1344,184 @@ def open_bytes_with_password(data: bytes, password: Optional[str] = None) -> "Do
     _clear()
     return _adopt(_lib().nexpdf_open_bytes_with_password(bytes(data), len(data), _s(password)))
 
-__all__ = ['license_status_json', 'invoke', 'from_html', 'register_standard_font', 'has_bundled_fonts', 'open_office', 'open_ebook', 'open_image', 'verify_signatures_json', 'pkcs12_info_json', 'add_ltv', 'external_signature_data', 'complete_external_signature', 'verify_signatures_with_roots_json', 'open_bytes_with_password']
+def template_docx_to_pdf(template_bytes: bytes, data_json: Optional[str] = None, options_json: Optional[str] = None) -> "Document":
+    """Fills a Word template and converts it to PDF. NULL on failure."""
+    _clear()
+    return _adopt(_lib().nexpdf_template_docx_to_pdf(bytes(template_bytes), len(template_bytes), _s(data_json), _s(options_json)))
+
+def template_docx_fill(template_bytes: bytes, data_json: Optional[str] = None) -> bytes:
+    """Fills a Word template; returns the new .docx (empty on failure). Free with nexpdf_free_bytes."""
+    _clear()
+    return _take_bytes(_lib().nexpdf_template_docx_fill(bytes(template_bytes), len(template_bytes), _s(data_json)))
+
+def template_html_to_pdf(html_utf8: Optional[str], data_json: Optional[str] = None, options_json: Optional[str] = None) -> "Document":
+    """Fills an HTML template (values HTML-escaped, {{{raw}}} not) and converts it to PDF. NULL on failure."""
+    _clear()
+    return _adopt(_lib().nexpdf_template_html_to_pdf(_s(html_utf8), _s(data_json), _s(options_json)))
+
+def add_document_timestamp_bytes(data: bytes, options_json: Optional[str] = None) -> bytes:
+    """nexpdf_add_document_timestamp for the bytes of a PDF file (e.g. straight from nexpdf_sign_pkcs12)."""
+    _clear()
+    return _take_bytes(_lib().nexpdf_add_document_timestamp_bytes(bytes(data), len(data), _s(options_json)))
+
+def document_timestamp_request(prepared: bytes, hash: Optional[str] = None) -> bytes:
+    """`nexpdf_document_timestamp_request`"""
+    _clear()
+    return _take_bytes(_lib().nexpdf_document_timestamp_request(bytes(prepared), len(prepared), _s(hash)))
+
+def complete_document_timestamp(prepared: bytes, token: bytes) -> bytes:
+    """`nexpdf_complete_document_timestamp`"""
+    _clear()
+    return _take_bytes(_lib().nexpdf_complete_document_timestamp(bytes(prepared), len(prepared), bytes(token), len(token)))
+
+def register_fallback_font(data: bytes) -> int:
+    """Registers a TrueType/OpenType font (or .ttc) used for text the bundled fonts cannot show
+     (CJK, Arabic, …) when XFA forms are laid out; the data is copied. 1, or -1."""
+    _clear()
+    return _checked(_lib().nexpdf_register_fallback_font(bytes(data), len(data)))
+
+def read_barcodes_image_json(data: bytes, options_json: Optional[str] = None) -> str:
+    """Same for a PNG or JPEG image (module: conversion); rect and points in pixels (origin top-left),
+     page null."""
+    _clear()
+    return _take_string(_lib().nexpdf_read_barcodes_image_json(bytes(data), len(data), _s(options_json)))
+
+def ocr_load_model(options_json: Optional[str], model: bytes, dictionary: Optional[str] = None) -> int:
+    """Loads an ONNX model and registers it. `options_json`: {"kind":"detection"|"recognition"|"classification",
+     "languages":"ar+fa+ur","name":"arabic","input_height":48,"max_side":1536}. A recognition
+     model needs its character dictionary (UTF-8, one symbol per line); a detection model takes
+     NULL, and so does a text-direction classifier (0°/180°). A model of the same kind and name replaces the earlier one. 1, or 0 (last error)."""
+    _clear()
+    return _checked(_lib().nexpdf_ocr_load_model(_s(options_json), bytes(model), len(model), _s(dictionary)))
+
+def ocr_models_json() -> str:
+    """[{"kind","name","languages":["ar",...],"symbols","size"}]"""
+    _clear()
+    return _take_string(_lib().nexpdf_ocr_models_json())
+
+def ocr_unload_models(languages: Optional[str] = None) -> int:
+    """Unloads the models of any of `languages` ("ar+fa"); NULL or "" unloads all. Count removed."""
+    _clear()
+    return _checked(_lib().nexpdf_ocr_unload_models(_s(languages)))
+
+def signature_timestamp_request(data: bytes, hash: Optional[str] = None) -> bytes:
+    """DER TimeStampReq over the value of the last signature (hash NULL = SHA-256). The signature
+     must cover the whole file. Free with nexpdf_free_bytes."""
+    _clear()
+    return _take_bytes(_lib().nexpdf_signature_timestamp_request(bytes(data), len(data), _s(hash)))
+
+def add_signature_timestamp(data: bytes, token: bytes) -> bytes:
+    """Stores a DER TimeStampResp or TimeStampToken in the last signature (signed bytes unchanged).
+     The token must verify and be issued for that signature. Returns the PDF."""
+    _clear()
+    return _take_bytes(_lib().nexpdf_add_signature_timestamp(bytes(data), len(data), bytes(token), len(token)))
+
+def ltv_requests_json(data: bytes, responses_json: Optional[str] = None) -> str:
+    """HTTP requests nexpdf_add_ltv still needs: [{"method":"POST","url","content_type","body":"<base64>"}]
+     given responses_json (NULL at first): the same objects plus "response":"<base64>" or, for a
+     request that failed, "error":"HTTP 404". [] when nothing is missing."""
+    _clear()
+    return _take_string(_lib().nexpdf_ltv_requests_json(bytes(data), len(data), _s(responses_json)))
+
+def add_ltv_with_responses(data: bytes, responses_json: Optional[str] = None) -> bytes:
+    """nexpdf_add_ltv with the fetched answers (missing ones count as failed): adds /DSS as an
+     incremental update and returns the PDF."""
+    _clear()
+    return _take_bytes(_lib().nexpdf_add_ltv_with_responses(bytes(data), len(data), _s(responses_json)))
+
+def template_docx_fill_with(template_bytes: bytes, data_json: Optional[str] = None, options_json: Optional[str] = None) -> bytes:
+    """nexpdf_template_docx_fill with options_json (NULL = defaults): "strict" (a missing field
+     fails, naming it and where the tag is) and "locale" (en, pt, pt-BR, es, fr, de, it, nl, ...:
+     month/day names and separators of date, number, currency and percent). Returns the filled
+     .docx, empty on failure. Free with nexpdf_free_bytes."""
+    _clear()
+    return _take_bytes(_lib().nexpdf_template_docx_fill_with(bytes(template_bytes), len(template_bytes), _s(data_json), _s(options_json)))
+
+def validate_lta_json(data: bytes, trust_roots_pem: Optional[str] = None) -> str:
+    """Full PAdES-B-LTA validation: for every document time-stamp, whether the /DSS of the revision
+     it time-stamps holds every certificate and revocation entry (OCSP / CRL) for the chains of
+     the earlier signatures, their signature time-stamp authorities and earlier document
+     time-stamps. trust_roots_pem (nullable): PEM roots that need not be in the /DSS. Returns
+     {"complete":bool,"timestamps":[{"field","time","valid","has_dss","complete","covers":[field],
+     "issues":[{"field","role":"signer"|"signature-timestamp"|"document-timestamp","subject",
+     "kind":"missing-certificate"|"missing-revocation"|"revoked"|"ocsp-bad-signature"|
+     "ocsp-unauthorized-responder"|"ocsp-untrusted-responder"|"ocsp-not-current"|
+     "ocsp-unknown-status"}]}]}. OCSP responses are verified: signature, responder (the issuing
+     CA or a certificate it delegated with id-kp-OCSPSigning), responder chain to the roots,
+     thisUpdate/nextUpdate around the time-stamp that protects the /DSS, and status; a rejected
+     response is reported with its reason plus "missing-revocation" unless other data covers
+     the certificate. NULL on failure. Free with nexpdf_free_string."""
+    _clear()
+    return _take_string(_lib().nexpdf_validate_lta_json(bytes(data), len(data), _s(trust_roots_pem)))
+
+def register_substitute_font(data: bytes) -> str:
+    """Registers TrueType font data for PDF/A and PDF/UA font substitution (non-embedded fonts with
+     the same PostScript or family name use it). Returns the PostScript name, or NULL when the
+     data is not a TrueType font with glyf outlines. Free with nexpdf_free_string."""
+    _clear()
+    return _take_string(_lib().nexpdf_register_substitute_font(bytes(data), len(data)))
+
+def open_xlsx_with_clock(data: bytes, clock_unix_seconds: float) -> "Document":
+    """Converts an Excel (.xlsx) workbook into a new PDF document; NOW() and TODAY() in formulas
+     without a cached value return the wall-clock time clock_unix_seconds (seconds from
+     1970-01-01 00:00, fractions allowed, no time zone applied). NULL on error (module:
+     conversion)."""
+    _clear()
+    return _adopt(_lib().nexpdf_open_xlsx_with_clock(bytes(data), len(data), clock_unix_seconds))
+
+def open_docx_with_options_json(data: bytes, options_json: Optional[str] = None) -> "Document":
+    """Converts a Word (.docx) document into a new PDF document. options_json (NULL or "" =
+     defaults): {"show_comments": false, "show_revisions": false}. show_comments draws the
+     comments in balloons in a markup area at the right of each page (the page content scaled
+     down, as Word prints with markup); comments are always exported as PDF text annotations
+     anchored at the commented text. show_revisions shows tracked changes as markup (coloured
+     underlined insertions, struck deletions, change bars) instead of the final document.
+     NULL on error (module: conversion)."""
+    _clear()
+    return _adopt(_lib().nexpdf_open_docx_with_options_json(bytes(data), len(data), _s(options_json)))
+
+def xlsx_edit(data: bytes, edits_json: Optional[str] = None) -> bytes:
+    """Sets cells of an Excel (.xlsx) workbook, recalculates every formula and returns the new
+     workbook; empty on failure (module: conversion). Styles, merged cells, charts and every part
+     not edited are kept. edits_json: {"sheet": "Budget", "edits": [{"cell": "C2", "value": 6.5},
+     {"cell": "Summary!B1", "value": "=SUM(Budget!D1:D3)"}, {"cell": "A9", "text": "=as text"},
+     {"cell": "B3", "value": null}], "ranges": [{"start": "A10", "rows": [["Tea", 2, "=B10*3"]]}],
+     "recalculate": true, "clock_unix_seconds": 1767225600, "rand_seed": 7} (or just the edits
+     array). A value is a number, true/false, text (text starting with "=" is a formula) or null
+     (clears the cell); "formula" and "text" say which explicitly. Shared formulas are expanded
+     when one of their cells changes; changing a cell inside an array formula other than its first
+     cell fails. Free with nexpdf_free_bytes."""
+    _clear()
+    return _take_bytes(_lib().nexpdf_xlsx_edit(bytes(data), len(data), _s(edits_json)))
+
+def xlsx_cells_json(data: bytes, options_json: Optional[str] = None) -> str:
+    """The cells of an Excel (.xlsx) workbook: {"sheets": [{"name": "Budget", "cells": [{"cell":
+     "B2", "row": 2, "col": 1, "type": "number", "value": 3, "formula": "SUM(B1:B1)"}]}]}; type is
+     number, text, bool or error (value is then the error, such as "#DIV/0!"). options_json (NULL
+     = all cells, values cached in the file): {"sheet": "Budget", "range": "A1:D20",
+     "recalculate": false, "clock_unix_seconds": ..., "rand_seed": ...}. NULL on failure (module:
+     conversion). Free with nexpdf_free_string."""
+    _clear()
+    return _take_string(_lib().nexpdf_xlsx_cells_json(bytes(data), len(data), _s(options_json)))
+
+def docx_edit(data: bytes, ops_json: Optional[str] = None) -> bytes:
+    """Applies text operations to a Word (.docx) document and returns the new document; empty on
+     failure (module: conversion). ops_json is an array run in order: {"op": "replace", "find":
+     "{{client}}", "replace": "ACME", "match_case": true, "required": false} (body, headers,
+     footers and notes, also across runs; the text takes the format where the match starts),
+     {"op": "set_text", "paragraph": 0, "text": "..."}, {"op": "insert", "after": 3 | "before": 3 |
+     "at": "start" | "end", "text": "...", "style": "Heading2"} (without style it copies the
+     neighbouring paragraph's settings), {"op": "delete", "paragraph": 5}. Paragraph indices are
+     those of nexpdf_docx_paragraphs_json, as the previous operations left them; \\n in text is a
+     line break, \\t a tab. Free with nexpdf_free_bytes."""
+    _clear()
+    return _take_bytes(_lib().nexpdf_docx_edit(bytes(data), len(data), _s(ops_json)))
+
+def docx_paragraphs_json(data: bytes) -> str:
+    """The paragraphs of a Word (.docx) document, table cells included: [{"index": 0, "style":
+     "Title", "text": "...", "in_table": false}]. NULL on failure (module: conversion). Free with
+     nexpdf_free_string."""
+    _clear()
+    return _take_string(_lib().nexpdf_docx_paragraphs_json(bytes(data), len(data)))
+
+__all__ = ['license_status_json', 'invoke', 'from_html', 'register_standard_font', 'has_bundled_fonts', 'open_office', 'open_ebook', 'open_image', 'verify_signatures_json', 'pkcs12_info_json', 'add_ltv', 'external_signature_data', 'external_signature_data_with_options', 'complete_external_signature', 'verify_signatures_with_roots_json', 'open_bytes_with_password', 'template_docx_to_pdf', 'template_docx_fill', 'template_html_to_pdf', 'add_document_timestamp_bytes', 'document_timestamp_request', 'complete_document_timestamp', 'register_fallback_font', 'read_barcodes_image_json', 'ocr_load_model', 'ocr_models_json', 'ocr_unload_models', 'signature_timestamp_request', 'add_signature_timestamp', 'ltv_requests_json', 'add_ltv_with_responses', 'template_docx_fill_with', 'validate_lta_json', 'register_substitute_font', 'open_xlsx_with_clock', 'open_docx_with_options_json', 'xlsx_edit', 'xlsx_cells_json', 'docx_edit', 'docx_paragraphs_json']

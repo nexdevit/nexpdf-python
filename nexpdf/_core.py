@@ -48,8 +48,9 @@ def _candidates() -> list[str]:
     if lib_dir:
         out.append(str(Path(lib_dir) / name))
     out.append(str(here / "lib" / name))  # bundled in a wheel
-    repo = here.parents[2]  # <repo>/sdks/python/nexpdf
-    out += [str(repo / "target" / "release" / name), str(repo / "target" / "debug" / name)]
+    if len(here.parents) > 2:  # <repo>/sdks/python/nexpdf; a shallow install (/app/nexpdf) has no repository
+        repo = here.parents[2]
+        out += [str(repo / "target" / "release" / name), str(repo / "target" / "debug" / name)]
     out.append(name)  # system loader
     return out
 

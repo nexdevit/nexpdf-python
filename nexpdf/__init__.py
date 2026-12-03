@@ -18,8 +18,10 @@ from ._document import Document, NexPdfDocument
 from ._generated import *  # noqa: F401,F403  (module-level C functions)
 from ._generated import __all__ as _generated_all
 from ._generated import license_status_json
+from ._tsa import clear_tsa_callback, set_tsa_callback
+from .sync import NexPdfSync, SyncError, SyncPeer
 
-__version__ = "1.0.1"
+__version__ = "1.1.1"
 
 _LICENSE_ERRORS = {-1: "malformed license", -2: "bad signature", -3: "unsupported license version", -4: "license expired",
                    -5: "license not yet valid", -6: "license is for another platform", -7: "license is for another app id"}
@@ -63,5 +65,6 @@ def open(path, password: Optional[str] = None) -> Document:  # noqa: A001
     return Document.open(path, password)
 
 
-__all__ = ["Document", "NexPdfDocument", "NexPdfError", "LicenseError", "PLATFORMS", "activate_license", "is_licensed",
-           "last_error", "license_status", "load_library", "loads", "open", "version", *_generated_all]
+__all__ = ["Document", "NexPdfDocument", "NexPdfError", "LicenseError", "NexPdfSync", "PLATFORMS", "SyncError", "SyncPeer",
+           "activate_license", "clear_tsa_callback", "is_licensed", "last_error", "license_status", "load_library", "loads",
+           "open", "set_tsa_callback", "version", *_generated_all]

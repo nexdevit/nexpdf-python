@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nexdevit-nexpdf"
-version = "1.0.1"
+version = "1.1.1"
 description = "NexPDF: render, edit, convert, sign and validate PDF documents (native engine via ctypes)"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -17,6 +17,9 @@ classifiers = [
     "Topic :: Office/Business",
     "Typing :: Typed",
 ]
+
+[project.urls]
+Homepage = "https://nexpdf.dev"
 
 [tool.setuptools]
 packages = ["nexpdf"]

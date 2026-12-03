@@ -76,12 +76,13 @@ class Document(_DocumentApi):
         """Opens a PDF (or a JPEG/PNG/TIFF picture) from bytes; Word, Excel and PowerPoint files,
         EPUB / FictionBook / XPS books and CBZ comics are converted. `password` opens encrypted files."""
         data = bytes(data)
-        if password is not None:
-            return cls.open_bytes_with_password(data, password)
+        # Office files, books and comics are converted; they carry no PDF password.
         if _is_ebook_zip(data):
             return cls.open_ebook(data)
         if data.startswith(_ZIP):
             return cls.open_office(data)
+        if password is not None:
+            return cls.open_bytes_with_password(data, password)
         _clear()
         return _adopt(_lib().nexpdf_open_bytes(data, len(data)))
 
